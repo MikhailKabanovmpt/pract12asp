@@ -1,0 +1,32 @@
+@host = http://localhost:5080
+
+### 1.0 — плоский список
+GET {{host}}/api/products?api-version=1.0
+
+### 2.0 — вложенный контракт, страница с пагинацией
+GET {{host}}/api/products?api-version=2.0
+
+### 1.0 — один товар
+GET {{host}}/api/products/1?api-version=1.0
+
+### 2.0 — один товар
+GET {{host}}/api/products/1?api-version=2.0
+
+### Без api-version -> 400
+GET {{host}}/api/products
+
+### Неподдерживаемая версия -> 400
+GET {{host}}/api/products?api-version=3.0
+
+### Auth не зависит от версии (без api-version)
+POST {{host}}/api/auth/login
+Content-Type: application/json
+
+{ "login": "admin", "password": "Admin123!" }
+
+### PUT только в 1.0 (подставьте токен)
+PUT {{host}}/api/products/1?api-version=2.0
+Authorization: Bearer <token>
+Content-Type: application/json
+
+{ "name": "x", "description": "x", "price": 1, "stock": 1, "categoryId": 1 }
